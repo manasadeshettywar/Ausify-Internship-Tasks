@@ -1,0 +1,35 @@
+.toast-wrap {
+  position: fixed;
+  inset-block-end: calc(var(--bottom-nav-height) + 1rem + env(safe-area-inset-bottom, 0px));
+  inset-inline: 1rem;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .toast-wrap {
+    inset-block-end: 1.5rem;
+  }
+}
+
+.toast-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.68rem 1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(17, 24, 44, 0.96);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 14px 30px rgba(2, 6, 23, 0.65);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  backdrop-filter: blur(12px);
+}
+
+.toast-pill.tone-success {
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #a7f3d0;
+}

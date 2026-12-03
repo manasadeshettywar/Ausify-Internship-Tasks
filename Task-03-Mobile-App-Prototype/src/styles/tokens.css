@@ -1,0 +1,73 @@
+@layer reset, base, theme, components, utilities;
+
+:root {
+  /* Tier 1 & 2: Color Palette — Dark Navy + Vibrant Purple */
+  --bg-canvas: #070b16;
+  --bg-navy: #0a0e1a;
+  --bg-surface: #11182c;
+  --bg-surface-elevated: #17203a;
+  --bg-surface-glass: rgba(17, 24, 44, 0.78);
+  --bg-input: #141c33;
+
+  --purple-50: #f5f3ff;
+  --purple-200: #ddd6fe;
+  --purple-300: #c4b5fd;
+  --purple-400: #a855f7;
+  --purple-500: #8b5cf6;
+  --purple-600: #7c3aed;
+  --purple-700: #6d28d9;
+  --indigo-500: #6366f1;
+
+  --accent-primary: var(--purple-600);
+  --accent-bright: var(--purple-400);
+  --accent-soft: rgba(139, 92, 246, 0.16);
+  --accent-glow: rgba(168, 85, 247, 0.35);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #a5b4fc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.16);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --danger: #f43f5e;
+  --danger-soft: rgba(244, 63, 94, 0.16);
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(168, 85, 247, 0.38);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  /* Elevation & Shadows */
+  --shadow-card: 0 10px 30px rgba(2, 6, 23, 0.45);
+  --shadow-glow: 0 8px 28px rgba(124, 58, 237, 0.35);
+  --shadow-nav: 0 -8px 30px rgba(2, 6, 23, 0.65);
+
+  /* Layout Metrics */
+  --bottom-nav-height: 74px;
+  --top-nav-height: 68px;
+  --max-content-width: 1120px;
+  --target-size: 40px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}

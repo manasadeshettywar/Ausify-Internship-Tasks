@@ -1,0 +1,122 @@
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.welcome-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.1rem;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(168, 85, 247, 0.22), transparent 55%),
+    linear-gradient(155deg, rgba(23, 32, 58, 0.92), rgba(13, 19, 36, 0.95));
+  border: 1px solid rgba(168, 85, 247, 0.22);
+  box-shadow: var(--shadow-card);
+}
+
+.welcome-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.city-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 36px;
+  padding-inline: 0.75rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.city-chip:hover {
+  border-color: var(--border-strong);
+}
+
+.city-chip-pin {
+  color: var(--purple-400);
+}
+
+.welcome-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.welcome-kicker {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--purple-300);
+}
+
+.welcome-title {
+  font-size: clamp(1.45rem, 1.25rem + 1.2vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #e9d5ff 0%, #a855f7 55%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.home-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.featured-carousel {
+  display: flex;
+  gap: 0.9rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-block: 0.2rem 0.5rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.featured-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.featured-slide {
+  flex: 0 0 86%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 560px) {
+  .featured-slide {
+    flex: 0 0 62%;
+  }
+}
+
+@media (min-width: 840px) {
+  .featured-carousel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .featured-slide {
+    flex: initial;
+  }
+}
+
+.empty-subtext {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  max-inline-size: 36ch;
+}

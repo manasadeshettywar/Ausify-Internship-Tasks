@@ -1,0 +1,119 @@
+.explore-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.explore-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.explore-title {
+  font-size: clamp(1.4rem, 1.2rem + 1vw, 1.85rem);
+  font-weight: 800;
+}
+
+.explore-subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.explore-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.explore-filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.filter-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 1 1 135px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding-inline-start: 0.75rem;
+}
+
+.filter-icon {
+  color: var(--purple-400);
+  flex-shrink: 0;
+}
+
+.filter-select {
+  width: 100%;
+  min-block-size: 42px;
+  border: 0;
+  background: transparent;
+  padding-inline: 0.45rem 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  outline: none;
+  cursor: pointer;
+}
+
+.filter-select option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.saved-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-block-size: 42px;
+  padding-inline: 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.saved-filter-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.saved-filter-btn.is-active {
+  background: rgba(244, 114, 182, 0.16);
+  border-color: rgba(244, 114, 182, 0.45);
+  color: #fbcfe8;
+}
+
+.explore-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.explore-count strong {
+  color: var(--text-primary);
+}
+
+.reset-link-btn {
+  min-block-size: 34px;
+  padding-inline: 0.5rem;
+  color: var(--purple-300);
+  font-weight: 600;
+  font-size: 0.84rem;
+}
+
+.reset-link-btn:hover {
+  color: var(--purple-200);
+  text-decoration: underline;
+}
