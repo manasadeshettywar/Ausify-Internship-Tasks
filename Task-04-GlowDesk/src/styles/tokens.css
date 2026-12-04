@@ -1,0 +1,65 @@
+/* GlowDesk Design Tokens & Editorial Palette */
+:root {
+  /* Brand Colors */
+  --bg-ivory: #FAF7F4;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F6F1ED;
+  --bg-sidebar: #542C3A;
+  --bg-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --bg-sidebar-active: rgba(241, 221, 225, 0.16);
+
+  --accent-rose: #C78391;
+  --accent-rose-hover: #B56E7D;
+  --accent-blush: #F1DDE1;
+  --accent-blush-soft: #F9EFF1;
+
+  --text-main: #292326;
+  --text-secondary: #898087;
+  --text-muted: #A69DA4;
+  --text-on-sidebar: #F6EAEC;
+  --text-on-sidebar-muted: #D5BCC2;
+
+  --border-color: #EEE7E5;
+  --border-strong: #E1D6D3;
+
+  /* Semantic Status Colors */
+  --status-success-text: #276B4E;
+  --status-success-bg: #E9F5EF;
+  --status-success-border: #C8E5D7;
+
+  --status-warning-text: #9A5F16;
+  --status-warning-bg: #FDF3E1;
+  --status-warning-border: #F2DBB3;
+
+  --status-error-text: #A53D4B;
+  --status-error-bg: #FBECEF;
+  --status-error-border: #F0C9D0;
+
+  --status-info-text: #542C3A;
+  --status-info-bg: #F4E9ED;
+  --status-info-border: #E2CBD3;
+
+  /* Typography */
+  --font-editorial: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Elevation & Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  --shadow-xs: 0 1px 2px rgba(41, 35, 38, 0.04);
+  --shadow-card: 0 2px 10px rgba(84, 44, 58, 0.04), 0 1px 3px rgba(41, 35, 38, 0.03);
+  --shadow-elevated: 0 12px 32px rgba(41, 35, 38, 0.1), 0 4px 12px rgba(84, 44, 58, 0.06);
+
+  /* Layout Dimensions */
+  --sidebar-width: 260px;
+  --sidebar-compact: 84px;
+  --topbar-height: 72px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 160ms var(--ease-out);
+  --transition-med: 240ms var(--ease-out);
+}
