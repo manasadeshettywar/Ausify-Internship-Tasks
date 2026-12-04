@@ -119,7 +119,7 @@
     box-shadow: var(--shadow-card);
   }
 
-  .demo-pill {
+  .status-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;

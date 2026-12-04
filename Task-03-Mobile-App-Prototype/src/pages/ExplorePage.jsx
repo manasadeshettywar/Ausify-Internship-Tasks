@@ -13,7 +13,10 @@ export function ExplorePage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const rawCategory = searchParams.get('category');
-  const category = EVENT_CATEGORIES.includes(rawCategory) ? rawCategory : 'All';
+  const category =
+    EVENT_CATEGORIES.find(
+      (c) => c.toLowerCase() === (rawCategory || '').trim().toLowerCase()
+    ) || 'All';
   const query = searchParams.get('q') || '';
   const savedOnly = searchParams.get('saved') === 'true';
 
@@ -48,14 +51,18 @@ export function ExplorePage() {
 
   const filteredEvents = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const targetCategory = category.trim().toLowerCase();
     const list = events.filter((event) => {
-      if (category !== 'All' && event.category !== category) return false;
+      if (targetCategory !== 'all' && event.category.trim().toLowerCase() !== targetCategory) {
+        return false;
+      }
       if (area !== 'All Hyderabad' && event.area !== area) return false;
       if (savedOnly && !savedIds.includes(event.id)) return false;
       if (!q) return true;
       return (
         event.title.toLowerCase().includes(q) ||
         event.subtitle.toLowerCase().includes(q) ||
+        event.description.toLowerCase().includes(q) ||
         event.venue.toLowerCase().includes(q) ||
         event.area.toLowerCase().includes(q) ||
         event.city.toLowerCase().includes(q) ||
@@ -78,7 +85,7 @@ export function ExplorePage() {
         <div>
           <h1 className="explore-title">Explore Events</h1>
           <p className="explore-subtitle">
-            Browse sample prototype concerts, tech summits, art, food & sports in Hyderabad.
+            Browse concerts, tech summits, art, food, cinema &amp; sports across Hyderabad.
           </p>
         </div>
       </header>
@@ -159,7 +166,11 @@ export function ExplorePage() {
           <div className="empty-state-icon" aria-hidden="true">
             <Compass size={26} />
           </div>
-          <h3>No events match your filters</h3>
+          <h3>
+            {category !== 'All'
+              ? `No ${category.toLowerCase()} events found`
+              : 'No events match your filters'}
+          </h3>
           <p className="empty-subtext">
             Try clearing your search keyword or switching to another category.
           </p>

@@ -25,9 +25,9 @@ export function BookingConfirmationPage() {
         <div className="empty-state-icon" aria-hidden="true">
           <Ticket size={24} />
         </div>
-        <h1>Demo pass not found</h1>
+        <h1>Booking not found</h1>
         <p className="empty-subtext">
-          This reservation may have been cancelled or cleared from local storage.
+          This reservation could not be found or may have been cancelled.
         </p>
         <Link to="/bookings" className="btn btn-primary">
           Go to My Bookings
@@ -55,14 +55,13 @@ export function BookingConfirmationPage() {
         <div className="confirm-check-ring" aria-hidden="true">
           <CheckCircle2 size={32} />
         </div>
-        <span className="demo-pill">
+        <span className="status-pill">
           <Sparkles size={13} aria-hidden="true" />
-          <span>Demo Reservation Confirmed</span>
+          <span>Booking Confirmed</span>
         </span>
         <h1 className="confirm-title">Your Evently Pass is Ready!</h1>
         <p className="confirm-subtitle">
-          This is an interactive UI/UX prototype confirmation saved locally on your device. No
-          real ticket was purchased.
+          Present your digital pass and booking reference at the venue entrance for quick check-in.
         </p>
       </div>
 
@@ -123,7 +122,7 @@ export function BookingConfirmationPage() {
             </div>
 
             <div>
-              <span className="pass-label">Total (Demo)</span>
+              <span className="pass-label">Total Amount</span>
               <p className="pass-val pass-total-val">{formatCurrency(booking.total)}</p>
             </div>
           </div>
@@ -151,10 +150,10 @@ export function BookingConfirmationPage() {
 
         <div className="pass-qr-footer">
           <svg
-            className="demo-qr-svg"
+            className="pass-qr-svg"
             viewBox="0 0 84 84"
             role="img"
-            aria-label={`Demo QR Pass for ${booking.reference}`}
+            aria-label={`Digital Pass QR for ${booking.reference}`}
           >
             <rect width="84" height="84" rx="10" fill="#0A0E1A" />
             <rect x="8" y="8" width="22" height="22" rx="4" stroke="#A855F7" strokeWidth="4" fill="none" />
@@ -169,8 +168,8 @@ export function BookingConfirmationPage() {
             />
           </svg>
           <div className="pass-qr-copy">
-            <strong>Demo Digital Check-In Code</strong>
-            <p>Present this prototype summary in My Bookings anytime.</p>
+            <strong>Digital Check-In Pass</strong>
+            <p>Access this e-ticket anytime in My Bookings.</p>
           </div>
         </div>
       </article>

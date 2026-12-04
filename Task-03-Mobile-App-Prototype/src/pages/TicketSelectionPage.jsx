@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -18,7 +18,7 @@ import './TicketSelectionPage.css';
 export function TicketSelectionPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { events, profile, createDemoBooking, showToast } = useApp();
+  const { events, bookings, profile, createBooking, showToast } = useApp();
 
   const event = events.find((item) => item.id === id);
 
@@ -29,6 +29,17 @@ export function TicketSelectionPage() {
   const [attendeeName, setAttendeeName] = useState(profile.name);
   const [attendeeEmail, setAttendeeEmail] = useState(profile.email);
   const [errorMsg, setErrorMsg] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (event) {
+      setQuantities({ [event.tickets[0].id]: 1 });
+    } else {
+      setQuantities({});
+    }
+    setErrorMsg('');
+    setIsSubmitting(false);
+  }, [id, event]);
 
   const selectedTickets = useMemo(() => {
     if (!event) return [];
@@ -73,18 +84,28 @@ export function TicketSelectionPage() {
     });
   };
 
+  const existingEventBookings = bookings.filter((b) => b.eventId === event.id);
+
   const handleConfirm = (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     if (totalCount === 0) {
       setErrorMsg('Please select at least 1 ticket to continue.');
       return;
     }
-    if (!attendeeName.trim() || !attendeeEmail.trim()) {
-      setErrorMsg('Please enter attendee name and email for your demo pass.');
+    if (!attendeeName.trim() || attendeeName.trim().length < 2) {
+      setErrorMsg('Please enter a valid attendee full name.');
+      return;
+    }
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(attendeeEmail.trim())) {
+      setErrorMsg('Please enter a valid email address for your tickets.');
       return;
     }
 
-    const booking = createDemoBooking({
+    setIsSubmitting(true);
+    const booking = createBooking({
       event,
       selectedTickets,
       attendeeName: attendeeName.trim(),
@@ -94,7 +115,7 @@ export function TicketSelectionPage() {
       total,
     });
 
-    showToast('Demo booking confirmed!', 'success');
+    showToast('Booking confirmed!', 'success');
     navigate(`/booking-confirmation/${booking.id}`);
   };
 
@@ -109,7 +130,7 @@ export function TicketSelectionPage() {
           <ArrowLeft size={17} aria-hidden="true" />
           <span>Event Details</span>
         </button>
-        <span className="demo-pill">
+        <span className="status-pill">
           <Sparkles size={13} aria-hidden="true" />
           <span>Step 2 of 2</span>
         </span>
@@ -135,13 +156,19 @@ export function TicketSelectionPage() {
         </div>
       </div>
 
-      <div className="demo-notice-banner" role="note">
-        <Info size={17} aria-hidden="true" />
-        <p>
-          <strong>Interactive Prototype:</strong> Select ticket tiers and quantities below to
-          preview live pricing and generate a local demo pass. No real payment is processed.
-        </p>
-      </div>
+      {existingEventBookings.length > 0 && (
+        <div className="existing-booking-banner" role="note">
+          <Info size={17} aria-hidden="true" />
+          <p>
+            You already have {existingEventBookings.length}{' '}
+            {existingEventBookings.length === 1 ? 'confirmed booking' : 'confirmed bookings'} for
+            this event.{' '}
+            <Link to="/bookings" className="banner-inline-link">
+              View in My Bookings
+            </Link>
+          </p>
+        </div>
+      )}
 
       <form className="ticket-layout" onSubmit={handleConfirm} noValidate>
         <div className="ticket-left-col">
@@ -167,7 +194,7 @@ export function TicketSelectionPage() {
                         <span className="tier-price">{formatCurrency(tier.price)}</span>
                       </div>
                       <p className="tier-desc">{tier.description}</p>
-                      <span className="tier-avail">{tier.available} demo passes left</span>
+                      <span className="tier-avail">{tier.available} passes left</span>
                     </div>
 
                     <div className="tier-controls">
@@ -203,7 +230,7 @@ export function TicketSelectionPage() {
 
           <section aria-labelledby="attendee-heading" className="ticket-section">
             <h2 id="attendee-heading" className="section-title">
-              Attendee Details (Demo Pass)
+              Attendee Details
             </h2>
             <div className="attendee-card">
               <label className="field-group">
@@ -231,7 +258,7 @@ export function TicketSelectionPage() {
                     setErrorMsg('');
                     setAttendeeEmail(e.target.value);
                   }}
-                  placeholder="Enter email for demo pass"
+                  placeholder="Enter email for your e-ticket"
                   required
                 />
               </label>
@@ -265,11 +292,11 @@ export function TicketSelectionPage() {
               <span>{formatCurrency(subtotal)}</span>
             </div>
             <div className="summary-row">
-              <span>Demo Platform Fee (5%)</span>
+              <span>Platform Fee (5%)</span>
               <span>{formatCurrency(serviceFee)}</span>
             </div>
             <div className="summary-total">
-              <span>Estimated Total</span>
+              <span>Total Amount</span>
               <strong>{formatCurrency(total)}</strong>
             </div>
           </div>
@@ -283,14 +310,14 @@ export function TicketSelectionPage() {
           <button
             type="submit"
             className="btn btn-primary confirm-btn"
-            disabled={totalCount === 0}
+            disabled={totalCount === 0 || isSubmitting}
           >
             <CheckCircle2 size={18} aria-hidden="true" />
-            <span>Confirm Demo Booking</span>
+            <span>{isSubmitting ? 'Confirming...' : 'Confirm Booking'}</span>
           </button>
 
           <p className="summary-disclaimer">
-            Saves booking to your device&apos;s localStorage. No card required.
+            Instant e-ticket confirmation saved to My Bookings.
           </p>
         </aside>
       </form>

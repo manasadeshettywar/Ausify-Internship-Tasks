@@ -31,7 +31,7 @@ export function EventDetailsPage() {
         </div>
         <h1>Event not found</h1>
         <p className="empty-subtext">
-          This demo event could not be located. Browse our active lineup instead.
+          This event could not be located. Browse our active lineup instead.
         </p>
         <Link to="/explore" className="btn btn-primary">
           Back to Explore
@@ -63,7 +63,7 @@ export function EventDetailsPage() {
     } catch {
       // User cancelled native share or clipboard denied
     }
-    showToast('Ready to share this Evently demo page', 'info');
+    showToast('Event link ready to share', 'info');
   };
 
   return (
@@ -76,7 +76,13 @@ export function EventDetailsPage() {
           <button
             type="button"
             className="hero-icon-btn"
-            onClick={() => navigate(-1)}
+            onClick={() => {
+              if (window.history.state?.idx > 0) {
+                navigate(-1);
+              } else {
+                navigate('/explore');
+              }
+            }}
             aria-label="Go back"
           >
             <ArrowLeft size={19} aria-hidden="true" />
@@ -190,7 +196,7 @@ export function EventDetailsPage() {
                 From <span>{formatCurrency(minPrice)}</span>
               </p>
             </div>
-            <span className="demo-pill">Demo Pass</span>
+            <span className="status-pill">Instant E-Ticket</span>
           </div>
 
           <div className="tier-preview-list">
@@ -208,7 +214,7 @@ export function EventDetailsPage() {
           </Link>
 
           <p className="booking-card-note">
-            Prototype demo flow — instant reservation with no real charge.
+            Instant confirmation with digital QR pass.
           </p>
         </aside>
       </div>

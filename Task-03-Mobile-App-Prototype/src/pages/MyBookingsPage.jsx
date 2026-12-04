@@ -16,11 +16,10 @@ export function MyBookingsPage() {
           <h1 className="bookings-title">My Bookings</h1>
           <p className="bookings-subtitle">
             {bookings.length > 0
-              ? `${bookings.length} demo ${bookings.length === 1 ? 'reservation' : 'reservations'} • ${totalPasses} ${totalPasses === 1 ? 'pass' : 'passes'} stored locally`
-              : 'Your confirmed demo event passes appear here.'}
+              ? `${bookings.length} confirmed ${bookings.length === 1 ? 'booking' : 'bookings'} • ${totalPasses} ${totalPasses === 1 ? 'pass' : 'passes'}`
+              : 'Your confirmed event passes appear here.'}
           </p>
         </div>
-        <span className="demo-pill">Saved in localStorage</span>
       </header>
 
       {bookings.length > 0 ? (
@@ -94,7 +93,7 @@ export function MyBookingsPage() {
                       onClick={() => cancelBooking(booking.id)}
                     >
                       <Trash2 size={16} aria-hidden="true" />
-                      <span>Cancel Demo</span>
+                      <span>Cancel Booking</span>
                     </button>
                   </div>
                 </div>
@@ -109,8 +108,8 @@ export function MyBookingsPage() {
           </div>
           <h2>No bookings yet</h2>
           <p className="empty-subtext">
-            Pick an event from Explore, select your ticket tiers, and confirm a demo pass to see
-            it saved here.
+            Pick an event from Explore, select your ticket tiers, and confirm your booking to see
+            your passes here.
           </p>
           <Link to="/explore" className="btn btn-primary">
             <Compass size={17} aria-hidden="true" />

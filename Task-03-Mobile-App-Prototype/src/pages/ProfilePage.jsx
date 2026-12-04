@@ -18,7 +18,7 @@ import { HYDERABAD_AREAS } from '../data/events';
 import './ProfilePage.css';
 
 export function ProfilePage() {
-  const { profile, bookings, savedIds, updateProfile, resetDemoData, showToast } = useApp();
+  const { profile, bookings, savedIds, updateProfile, clearAccountData, showToast } = useApp();
 
   const [editing, setEditing] = useState(false);
   const [nameInput, setNameInput] = useState(profile.name);
@@ -66,9 +66,9 @@ export function ProfilePage() {
             {initials}
           </div>
           <div className="profile-info">
-            <span className="demo-pill">
+            <span className="status-pill">
               <Sparkles size={12} aria-hidden="true" />
-              <span>Demo Member • Since {profile.memberSince}</span>
+              <span>Evently Member • Since {profile.memberSince}</span>
             </span>
             <h1 className="profile-name">{profile.name}</h1>
             <p className="profile-sub">
@@ -93,7 +93,7 @@ export function ProfilePage() {
       {editing && (
         <form className="profile-edit-form" onSubmit={handleSaveProfile}>
           <div className="profile-form-header">
-            <h2>Edit Demo Profile</h2>
+            <h2>Edit Profile</h2>
             <button
               type="button"
               className="modal-close"
@@ -162,7 +162,7 @@ export function ProfilePage() {
           </span>
           <div>
             <strong className="stat-num">{bookings.length}</strong>
-            <span className="stat-label">Demo Bookings</span>
+            <span className="stat-label">My Bookings</span>
           </div>
           <ChevronRight size={17} className="stat-arrow" aria-hidden="true" />
         </Link>
@@ -181,7 +181,7 @@ export function ProfilePage() {
 
       <section className="profile-settings-card" aria-labelledby="prefs-heading">
         <h2 id="prefs-heading" className="settings-heading">
-          Preferences & Prototype Controls
+          Preferences &amp; Account
         </h2>
 
         <div className="settings-list">
@@ -189,15 +189,15 @@ export function ProfilePage() {
             <div className="settings-row-info">
               <Bell size={18} className="settings-row-icon" aria-hidden="true" />
               <div>
-                <strong>Event Alerts (Demo)</strong>
-                <p>Receive simulated pass confirmations and lineup reminders</p>
+                <strong>Event Alerts</strong>
+                <p>Receive booking confirmations and upcoming event reminders</p>
               </div>
             </div>
             <button
               type="button"
               role="switch"
               aria-checked={profile.notificationsEnabled}
-              aria-label="Toggle demo event alerts"
+              aria-label="Toggle event alerts"
               className={`toggle-switch ${profile.notificationsEnabled ? 'is-on' : ''}`}
               onClick={handleToggleAlerts}
             >
@@ -209,11 +209,11 @@ export function ProfilePage() {
             <div className="settings-row-info">
               <RotateCcw size={18} className="settings-row-icon" aria-hidden="true" />
               <div>
-                <strong>Reset Prototype Storage</strong>
-                <p>Clear local demo bookings and restore starter wishlist</p>
+                <strong>Reset Saved Preferences</strong>
+                <p>Clear saved bookings and restore default wishlist</p>
               </div>
             </div>
-            <button type="button" className="btn btn-secondary settings-reset-btn" onClick={resetDemoData}>
+            <button type="button" className="btn btn-secondary settings-reset-btn" onClick={clearAccountData}>
               Reset
             </button>
           </div>

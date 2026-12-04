@@ -14,10 +14,7 @@ export function TopNav({ onOpenNotifications }) {
           <span className="brand-icon" aria-hidden="true">
             <Sparkles size={18} />
           </span>
-          <span className="brand-text">
-            Evently
-            <span className="brand-tag">DEMO</span>
-          </span>
+          <span className="brand-text">Evently</span>
         </Link>
 
         <nav className="desktop-nav" aria-label="Desktop navigation">

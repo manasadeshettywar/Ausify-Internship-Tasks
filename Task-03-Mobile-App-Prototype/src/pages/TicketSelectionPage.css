@@ -71,7 +71,7 @@
   color: var(--text-muted);
 }
 
-.demo-notice-banner {
+.existing-booking-banner {
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
@@ -80,13 +80,19 @@
   background: rgba(124, 58, 237, 0.14);
   border: 1px solid rgba(168, 85, 247, 0.34);
   color: var(--purple-200);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
 }
 
-.demo-notice-banner svg {
+.existing-booking-banner svg {
   flex-shrink: 0;
   margin-block-start: 0.12rem;
   color: var(--purple-300);
+}
+
+.banner-inline-link {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 .ticket-layout {

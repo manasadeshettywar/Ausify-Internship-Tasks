@@ -20,15 +20,15 @@ const DEFAULT_PROFILE = {
 const DEFAULT_NOTIFICATIONS = [
   {
     id: 'notif-1',
-    title: 'Welcome to Evently Hyderabad Demo',
-    message: 'Browse sample Hyderabad events, test ticket selection, and view demo passes.',
+    title: 'Welcome to Evently',
+    message: 'Discover concerts, tech summits, cultural showcases, and food festivals in Hyderabad.',
     time: 'Just now',
     unread: true,
   },
   {
     id: 'notif-2',
-    title: 'Sample Passes Ready',
-    message: 'Deccan Pulse Fest & Telangana AI Conclave have demo ticket tiers open.',
+    title: 'Early Bird Passes Open',
+    message: 'Deccan Pulse Synth & Lights Fest and Telangana AI & Builders Conclave tickets are live.',
     time: '2h ago',
     unread: true,
   },
@@ -54,7 +54,12 @@ const writeStorage = (key, value) => {
 const AppContext = createContext(null);
 
 export function AppProvider({ children }) {
-  const [bookings, setBookings] = useState(() => readStorage(STORAGE_KEYS.bookings, []));
+  const [bookings, setBookings] = useState(() =>
+    readStorage(STORAGE_KEYS.bookings, []).map((item) => ({
+      ...item,
+      status: item.status === 'Demo Confirmed' ? 'Confirmed' : item.status || 'Confirmed',
+    }))
+  );
   const [savedIds, setSavedIds] = useState(() => readStorage(STORAGE_KEYS.saved, ['evt-1', 'evt-3']));
   const [profile, setProfile] = useState(() => {
     const stored = readStorage(STORAGE_KEYS.profile, DEFAULT_PROFILE);
@@ -93,9 +98,27 @@ export function AppProvider({ children }) {
     [showToast]
   );
 
-  const createDemoBooking = useCallback(
+  const createBooking = useCallback(
     ({ event, selectedTickets, attendeeName, attendeeEmail, subtotal, serviceFee, total }) => {
-      const bookingId = `bk-${Date.now()}`;
+      const now = Date.now();
+      const ticketSignature = selectedTickets.map((t) => `${t.id}:${t.quantity}`).join('|');
+      const existingRecent = bookings.find((b) => {
+        const bSig = (b.tickets || []).map((t) => `${t.id}:${t.quantity}`).join('|');
+        const createdMs = new Date(b.createdAt).getTime();
+        return (
+          b.eventId === event.id &&
+          b.attendeeEmail.toLowerCase() === attendeeEmail.toLowerCase() &&
+          bSig === ticketSignature &&
+          Number.isFinite(createdMs) &&
+          now - createdMs < 10000
+        );
+      });
+
+      if (existingRecent) {
+        return existingRecent;
+      }
+
+      const bookingId = `bk-${now}`;
       const reference = generateBookingRef();
       const totalQuantity = selectedTickets.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -111,7 +134,6 @@ export function AppProvider({ children }) {
         eventArea: event.area,
         eventCity: event.city,
         eventImage: event.image,
-        eventFallbackGradient: event.fallbackGradient,
         tickets: selectedTickets,
         totalQuantity,
         attendeeName,
@@ -119,16 +141,16 @@ export function AppProvider({ children }) {
         subtotal,
         serviceFee,
         total,
-        createdAt: new Date().toISOString(),
-        status: 'Demo Confirmed',
+        createdAt: new Date(now).toISOString(),
+        status: 'Confirmed',
       };
 
       setBookings((prev) => [newBooking, ...prev]);
       setNotifications((prev) => [
         {
-          id: `notif-${Date.now()}`,
-          title: `Demo Pass Ready: ${event.title}`,
-          message: `${totalQuantity} ticket${totalQuantity > 1 ? 's' : ''} reserved under ${reference}.`,
+          id: `notif-${now}`,
+          title: `Booking Confirmed: ${event.title}`,
+          message: `${totalQuantity} ${totalQuantity === 1 ? 'ticket' : 'tickets'} confirmed under ${reference}.`,
           time: 'Just now',
           unread: true,
         },
@@ -137,13 +159,13 @@ export function AppProvider({ children }) {
 
       return newBooking;
     },
-    []
+    [bookings]
   );
 
   const cancelBooking = useCallback(
     (bookingId) => {
       setBookings((prev) => prev.filter((b) => b.id !== bookingId));
-      showToast('Demo booking cancelled', 'info');
+      showToast('Booking cancelled', 'info');
     },
     [showToast]
   );
@@ -160,12 +182,12 @@ export function AppProvider({ children }) {
     setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
   }, []);
 
-  const resetDemoData = useCallback(() => {
+  const clearAccountData = useCallback(() => {
     setBookings([]);
     setSavedIds(['evt-1', 'evt-3']);
     setProfile(DEFAULT_PROFILE);
     setNotifications(DEFAULT_NOTIFICATIONS);
-    showToast('Demo data reset to defaults', 'info');
+    showToast('Saved bookings and preferences cleared', 'info');
   }, [showToast]);
 
   const value = useMemo(
@@ -178,11 +200,11 @@ export function AppProvider({ children }) {
       toast,
       showToast,
       toggleSaveEvent,
-      createDemoBooking,
+      createBooking,
       cancelBooking,
       updateProfile,
       markAllNotificationsRead,
-      resetDemoData,
+      clearAccountData,
     }),
     [
       bookings,
@@ -192,11 +214,11 @@ export function AppProvider({ children }) {
       toast,
       showToast,
       toggleSaveEvent,
-      createDemoBooking,
+      createBooking,
       cancelBooking,
       updateProfile,
       markAllNotificationsRead,
-      resetDemoData,
+      clearAccountData,
     ]
   );
 

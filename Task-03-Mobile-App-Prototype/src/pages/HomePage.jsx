@@ -21,13 +21,16 @@ export function HomePage() {
 
   const matchesFilters = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const targetCategory = selectedCategory.trim().toLowerCase();
     return events.filter((event) => {
       const areaMatch = profile.city === 'All Hyderabad' || event.area === profile.city;
-      const categoryMatch = selectedCategory === 'All' || event.category === selectedCategory;
+      const categoryMatch =
+        targetCategory === 'all' || event.category.trim().toLowerCase() === targetCategory;
       const queryMatch =
         !q ||
         event.title.toLowerCase().includes(q) ||
         event.subtitle.toLowerCase().includes(q) ||
+        event.description.toLowerCase().includes(q) ||
         event.venue.toLowerCase().includes(q) ||
         event.area.toLowerCase().includes(q) ||
         event.city.toLowerCase().includes(q) ||
@@ -36,10 +39,10 @@ export function HomePage() {
     });
   }, [events, profile.city, selectedCategory, query]);
 
-  const featuredEvents = useMemo(() => {
-    const pool = matchesFilters.filter((event) => event.featured);
-    return pool.length > 0 ? pool : events.filter((event) => event.featured);
-  }, [matchesFilters, events]);
+  const featuredEvents = useMemo(
+    () => matchesFilters.filter((event) => event.featured),
+    [matchesFilters]
+  );
 
   const upcomingEvents = useMemo(
     () => [...matchesFilters].sort((a, b) => a.date.localeCompare(b.date)),
@@ -74,17 +77,12 @@ export function HomePage() {
             </span>
             <ChevronDown size={15} aria-hidden="true" />
           </button>
-
-          <span className="demo-pill">
-            <Sparkles size={13} aria-hidden="true" />
-            <span>Sample Demo Listings</span>
-          </span>
         </div>
 
         <div className="welcome-copy">
           <p className="welcome-kicker">Hello, {firstName}</p>
           <h1 className="welcome-title">
-            Discover Hyderabad <span className="text-gradient">demo events</span>
+            Discover Hyderabad <span className="text-gradient">live events</span>
           </h1>
         </div>
 
@@ -100,25 +98,27 @@ export function HomePage() {
         <CategoryPills selected={selectedCategory} onSelect={setSelectedCategory} />
       </section>
 
-      <section className="home-section" aria-labelledby="featured-heading">
-        <div className="section-header">
-          <h2 id="featured-heading" className="section-title">
-            Featured Events
-          </h2>
-          <Link to={exploreLink} className="section-link">
-            <span>See all</span>
-            <ArrowRight size={15} aria-hidden="true" />
-          </Link>
-        </div>
+      {featuredEvents.length > 0 && (
+        <section className="home-section" aria-labelledby="featured-heading">
+          <div className="section-header">
+            <h2 id="featured-heading" className="section-title">
+              Featured Events
+            </h2>
+            <Link to={exploreLink} className="section-link">
+              <span>See all</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
 
-        <div className="featured-carousel">
-          {featuredEvents.map((event) => (
-            <div key={event.id} className="featured-slide">
-              <FeaturedCard event={event} />
-            </div>
-          ))}
-        </div>
-      </section>
+          <div className="featured-carousel">
+            {featuredEvents.map((event) => (
+              <div key={event.id} className="featured-slide">
+                <FeaturedCard event={event} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="home-section" aria-labelledby="upcoming-heading">
         <div className="section-header">
@@ -143,7 +143,11 @@ export function HomePage() {
             <div className="empty-state-icon" aria-hidden="true">
               <Sparkles size={24} />
             </div>
-            <h3>No matching events in {profile.city}</h3>
+            <h3>
+              {selectedCategory !== 'All'
+                ? `No ${selectedCategory.toLowerCase()} events found`
+                : `No matching events in ${profile.city}`}
+            </h3>
             <p className="empty-subtext">
               Try switching back to All Hyderabad or clearing your search filter.
             </p>

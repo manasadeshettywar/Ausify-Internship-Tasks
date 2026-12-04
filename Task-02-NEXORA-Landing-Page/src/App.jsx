@@ -252,7 +252,7 @@ function App() {
               <span className="plan-name">PROFESSIONAL</span>
               <h3>$19 <small>/ user / month</small></h3>
               <p>For growing teams ready to achieve more.</p>
-              <a className="button price-button" href="#contact">Start free trial ↗</a>
+              <a className="button price-button" href="#contact">Get Professional ↗</a>
               <ul><li>✓ Unlimited projects</li><li>✓ AI-powered insights</li><li>✓ Advanced analytics</li><li>✓ Priority support</li></ul>
             </article>
           </div>
