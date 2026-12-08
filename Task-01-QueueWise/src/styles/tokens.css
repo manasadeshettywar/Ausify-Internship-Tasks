@@ -1,0 +1,57 @@
+:root {
+  /* Strict Grayscale Wireframe Palette */
+  --wf-white: #ffffff;
+  --wf-gray-50: #f7f7f7;
+  --wf-gray-100: #ededed;
+  --wf-gray-200: #d9d9d9;
+  --wf-gray-300: #bfbfbf;
+  --wf-gray-400: #999999;
+  --wf-gray-500: #737373;
+  --wf-gray-600: #525252;
+  --wf-gray-700: #333333;
+  --wf-gray-800: #1f1f1f;
+  --wf-black: #000000;
+
+  /* Semantic Grayscale Tokens */
+  --bg-canvas: var(--wf-gray-100);
+  --bg-surface: var(--wf-white);
+  --bg-subtle: var(--wf-gray-50);
+  --bg-muted: var(--wf-gray-200);
+  --bg-inverse: var(--wf-gray-800);
+
+  --text-primary: var(--wf-gray-800);
+  --text-secondary: var(--wf-gray-600);
+  --text-muted: var(--wf-gray-500);
+  --text-inverse: var(--wf-white);
+
+  --border-subtle: var(--wf-gray-200);
+  --border-default: var(--wf-gray-400);
+  --border-strong: var(--wf-gray-700);
+  --border-frame: var(--wf-black);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  /* Consistent 4px / 8px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Wireframe Radii (kept minimal/rectangular) */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  /* Target Mobile Dimensions */
+  --phone-width: 390px;
+  --phone-height: 844px;
+  --status-bar-height: 28px;
+  --top-bar-height: 52px;
+  --bottom-nav-height: 60px;
+  --touch-target: 44px;
+}

@@ -1,0 +1,426 @@
+/* Low-Fidelity Wireframe UI Primitives (Strict Grayscale, Flat, Bordered) */
+
+/* Cards & Boxes */
+.wf-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xs);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.wf-card--subtle {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-subtle);
+}
+
+.wf-card--highlight {
+  background-color: var(--bg-subtle);
+  border: 1.5px solid var(--border-strong);
+}
+
+.wf-card--interactive {
+  width: 100%;
+  text-align: left;
+}
+
+.wf-card--interactive:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-frame);
+}
+
+/* Section Headers */
+.wf-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.wf-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+.wf-link-btn {
+  min-height: 32px;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.wf-link-btn:hover {
+  color: var(--wf-black);
+}
+
+/* Typography Helpers */
+.wf-heading-lg {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.wf-heading-md {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.wf-heading-sm {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.wf-text-body {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.wf-text-muted {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.wf-mono {
+  font-family: var(--font-mono);
+}
+
+/* Wireframe Placeholder Image Block */
+.wf-placeholder-box {
+  position: relative;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.wf-placeholder-cross {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.wf-placeholder-label {
+  position: relative;
+  z-index: 1;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  padding: 2px 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+/* Wireframe Divider Line */
+.wf-divider {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: 0;
+  width: 100%;
+}
+
+.wf-divider--dashed {
+  border-top-style: dashed;
+  border-top-color: var(--border-default);
+}
+
+/* Buttons */
+.wf-btn {
+  min-height: var(--touch-target);
+  padding: 10px 14px;
+  border-radius: var(--radius-xs);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid var(--border-frame);
+  text-align: center;
+}
+
+.wf-btn--block {
+  width: 100%;
+}
+
+.wf-btn--primary {
+  background-color: var(--wf-gray-800);
+  color: var(--wf-white);
+  border-color: var(--wf-black);
+}
+
+.wf-btn--primary:hover:not(:disabled) {
+  background-color: var(--wf-black);
+}
+
+.wf-btn--secondary {
+  background-color: var(--wf-white);
+  color: var(--wf-gray-800);
+  border-color: var(--border-strong);
+}
+
+.wf-btn--secondary:hover:not(:disabled) {
+  background-color: var(--wf-gray-100);
+}
+
+.wf-btn--sm {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.wf-btn:disabled {
+  background-color: var(--wf-gray-100);
+  color: var(--wf-gray-400);
+  border-color: var(--wf-gray-200);
+}
+
+.wf-back-btn {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wf-back-btn:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-frame);
+}
+
+/* Form Elements */
+.wf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wf-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.wf-input,
+.wf-select {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-surface);
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.wf-input::placeholder {
+  color: var(--wf-gray-400);
+  font-size: 14px;
+}
+
+.wf-input[aria-invalid='true'] {
+  border-width: 2px;
+  border-color: var(--wf-black);
+}
+
+.wf-field-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.wf-field-error {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--wf-black);
+  background-color: var(--wf-gray-100);
+  border-left: 3px solid var(--wf-black);
+  padding: 4px 8px;
+}
+
+/* Chips / Category Tabs / Date & Slot Pills */
+.wf-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.wf-chip-scroll {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.wf-chip {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-surface);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wf-chip:hover:not(:disabled):not(.wf-chip--active) {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.wf-chip--active {
+  background-color: var(--wf-gray-800);
+  color: var(--wf-white);
+  border-color: var(--wf-black);
+}
+
+.wf-chip:disabled {
+  background-color: var(--wf-gray-100);
+  color: var(--wf-gray-400);
+  border-style: dashed;
+  border-color: var(--wf-gray-300);
+  text-decoration: line-through;
+}
+
+/* Status Badge */
+.wf-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.wf-badge--solid {
+  background-color: var(--wf-gray-800);
+  color: var(--wf-white);
+  border-color: var(--wf-black);
+}
+
+/* Wireframe Key-Value & Grid Utilities */
+.wf-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.wf-row--start {
+  align-items: flex-start;
+}
+
+.wf-stack-xs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.wf-stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.wf-stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.wf-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.wf-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+/* Queue Progress Bar & Stepper */
+.wf-progress-track {
+  width: 100%;
+  height: 14px;
+  border: 1px solid var(--border-frame);
+  background-color: var(--bg-surface);
+  padding: 2px;
+}
+
+.wf-progress-fill {
+  height: 100%;
+  background-color: var(--wf-gray-800);
+  transition: width 180ms linear;
+}
+
+.wf-steps-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-1);
+}
+
+.wf-step-cell {
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  padding: 6px 4px;
+  text-align: center;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.wf-step-cell--done {
+  background-color: var(--bg-muted);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.wf-step-cell--current {
+  background-color: var(--wf-gray-800);
+  border-color: var(--wf-black);
+  color: var(--wf-white);
+  font-weight: 700;
+}
+
+/* Banner Notice */
+.wf-notice {
+  border: 1px dashed var(--border-strong);
+  background-color: var(--bg-subtle);
+  padding: var(--space-2) var(--space-3);
+  font-size: 12px;
+  color: var(--text-primary);
+}
