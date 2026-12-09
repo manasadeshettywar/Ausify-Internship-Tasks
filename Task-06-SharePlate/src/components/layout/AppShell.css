@@ -1,0 +1,22 @@
+.app-shell {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-block-size: 100dvh;
+  background-color: var(--bg-canvas);
+}
+
+.app-shell__main {
+  inline-size: 100%;
+  max-inline-size: var(--container-max);
+  margin-inline: auto;
+  padding-block: var(--space-6);
+  padding-inline: var(--space-4);
+  min-inline-size: 0;
+}
+
+@media (min-width: 52rem) {
+  .app-shell__main {
+    padding-block: var(--space-7);
+    padding-inline: var(--space-6);
+  }
+}

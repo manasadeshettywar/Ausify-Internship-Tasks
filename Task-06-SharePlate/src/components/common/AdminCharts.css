@@ -1,0 +1,118 @@
+.admin-charts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.chart-total {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-brand);
+  background-color: var(--bg-surface-sage);
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-pill);
+}
+
+.stacked-bar {
+  display: flex;
+  gap: 2px;
+  inline-size: 100%;
+  block-size: 1.15rem;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background-color: var(--bg-surface-muted);
+}
+
+.stacked-bar__segment {
+  inline-size: var(--segment-width, 0%);
+  background-color: var(--segment-color);
+  transition: inline-size var(--transition-fast);
+}
+
+.chart-legend {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+
+.chart-legend__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-canvas);
+  font-size: var(--text-sm);
+}
+
+.chart-legend__dot {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--segment-color);
+  flex-shrink: 0;
+}
+
+.chart-legend__label {
+  color: var(--text-secondary);
+  margin-inline-end: auto;
+}
+
+.chart-legend__value {
+  font-weight: 700;
+  color: var(--color-forest-900);
+}
+
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bar-chart__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.bar-chart__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+}
+
+.bar-chart__label {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.bar-chart__count {
+  font-weight: 700;
+  color: var(--color-forest-900);
+}
+
+.bar-chart__track {
+  inline-size: 100%;
+  block-size: 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-muted);
+  overflow: hidden;
+}
+
+.bar-chart__fill {
+  inline-size: var(--bar-width, 0%);
+  block-size: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-forest-800), var(--color-sage-500));
+  transition: inline-size var(--transition-fast);
+}
+
+@media (min-width: 54rem) {
+  .admin-charts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chart-legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
