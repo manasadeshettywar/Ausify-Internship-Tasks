@@ -160,7 +160,7 @@ Verified from each project's `package.json` and `README.md`:
 | **React & React DOM** | `^19.3.1` | `^19.3.1` | `^19.1.0` | `^19.3.1` | `^19.3.1` | `^19.3.1` |
 | **Vite** | `^8.4.0` | `^8.4.0` | `^6.3.5` | `^8.4.0` | `^8.4.0` | `^8.4.0` |
 | **@vitejs/plugin-react** | `^6.3.0` | `^6.3.0` | `^4.4.1` | `^6.3.0` | `^6.3.0` | `^6.3.0` |
-| **React Router DOM** | — | — | `^7.6.0` | `^7.18.7` (`HashRouter`) | `^7.18.7` (`BrowserRouter`) | `^7.18.7` (`BrowserRouter`) |
+| **React Router DOM** | — | — | `^7.6.0` (`BrowserRouter`) | `^7.18.7` (`HashRouter`) | `^7.18.7` (`BrowserRouter`) | `^7.18.7` (`BrowserRouter`) |
 | **Lucide React** | — | — | `^0.511.0` | `^1.87.0` | `^1.87.0` | `^1.87.0` |
 | **Recharts** | — | — | — | `^3.11.3` | — | — |
 | **Oxlint** | `^1.94.0` | `^1.94.0` | — | `^1.94.0` | `^1.94.0` | `^1.94.0` |
@@ -243,6 +243,7 @@ Auspify-Internship/
 │   ├── README.md
 │   ├── public/
 │   └── src/
+│       ├── App.css
 │       ├── App.jsx
 │       ├── index.css
 │       ├── main.jsx
