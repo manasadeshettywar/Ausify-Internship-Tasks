@@ -1,8 +1,8 @@
 # Auspify Technologies – UI/UX Development Internship
 
-This repository contains the frontend UI/UX development projects completed during the **Auspify Technologies UI/UX Development Internship**. Each project is organized in its own standalone React + Vite workspace, demonstrating progressive interface design, responsive layouts, interactive client-side state management, and component-driven frontend architecture.
+This repository contains the frontend UI/UX development projects completed during the **Auspify Technologies UI/UX Development Internship**. Each project is organized in its own standalone React + Vite workspace, demonstrating progressive interface design—from low-fidelity wireframing to responsive web applications—alongside interactive client-side state management and component-driven frontend architecture.
 
-> **Scope Note:** All projects in this repository are frontend UI/UX applications and interactive prototypes using static demonstration data and browser `localStorage` persistence where applicable. None of the projects connect to a live backend API, external database, authentication service, or real payment gateway.
+> **Scope Note:** All projects in this repository are frontend UI/UX applications, wireframes, and interactive prototypes using static demonstration data with in-memory state or browser `localStorage` persistence where applicable. None of the projects connect to a live backend API, external database, authentication service, or real payment gateway.
 
 ---
 
@@ -10,10 +10,12 @@ This repository contains the frontend UI/UX development projects completed durin
 
 - [Internship Overview](#internship-overview)
 - [Completed Tasks](#completed-tasks)
+  - [Task 01 – QueueWise: Mobile App Wireframe Design](#task-01--queuewise-mobile-app-wireframe-design)
   - [Task 02 – NEXORA: SaaS Landing Page](#task-02--nexora-saas-landing-page)
   - [Task 03 – EVENTLY: Mobile Event App Prototype](#task-03--evently-mobile-event-app-prototype)
   - [Task 04 – GlowDesk: Beauty Brand Management Dashboard](#task-04--glowdesk-beauty-brand-management-dashboard)
   - [Task 05 – NOVA: E-Commerce UI/UX](#task-05--nova-e-commerce-uiux)
+  - [Task 06 – SharePlate: Food Donation & Redistribution Platform](#task-06--shareplate-food-donation--redistribution-platform)
 - [Technologies Used](#technologies-used)
 - [Repository Folder Structure](#repository-folder-structure)
 - [How to Run Each Project Locally](#how-to-run-each-project-locally)
@@ -24,18 +26,39 @@ This repository contains the frontend UI/UX development projects completed durin
 
 ## Internship Overview
 
-The **UI/UX Development Internship at Auspify Technologies** focuses on translating product concepts into structured, responsive, and accessible web interfaces. Across four tasks, this repository covers:
+The **UI/UX Development Internship at Auspify Technologies** focuses on translating product concepts into structured, responsive, and accessible web interfaces. Across six tasks, this repository covers:
 
 | Task | Project | Focus Area | Folder | Documentation |
 | :--- | :--- | :--- | :--- | :--- |
+| **Task 01** | **QueueWise** | Low-Fidelity Mobile App Wireframe (`390 × 844 px`) | [`Task-01-QueueWise`](./Task-01-QueueWise/) | [Project README](./Task-01-QueueWise/README.md) |
 | **Task 02** | **NEXORA** | SaaS Product Landing Page | [`Task-02-NEXORA-Landing-Page`](./Task-02-NEXORA-Landing-Page/) | [Project README](./Task-02-NEXORA-Landing-Page/README.md) |
 | **Task 03** | **EVENTLY** | Mobile-First Event Discovery & Booking Prototype | [`Task-03-Mobile-App-Prototype`](./Task-03-Mobile-App-Prototype/) | [Project README](./Task-03-Mobile-App-Prototype/README.md) · [User Flow](./Task-03-Mobile-App-Prototype/USER-FLOW.md) |
 | **Task 04** | **GlowDesk** | Beauty Brand Management Admin Dashboard | [`Task-04-GlowDesk`](./Task-04-GlowDesk/) | [Project README](./Task-04-GlowDesk/README.md) |
 | **Task 05** | **NOVA** | Minimalist E-Commerce Storefront UI/UX | [`Task-05-NOVA`](./Task-05-NOVA/) | [Project README](./Task-05-NOVA/README.md) |
+| **Task 06** | **SharePlate** | Multi-Role Food Donation & Redistribution Platform | [`Task-06-SharePlate`](./Task-06-SharePlate/) | [Project README](./Task-06-SharePlate/README.md) · [Case Study](./Task-06-SharePlate/docs/06-case-study.md) |
 
 ---
 
 ## Completed Tasks
+
+### Task 01 – QueueWise: Mobile App Wireframe Design
+
+**Folder:** [`Task-01-QueueWise/`](./Task-01-QueueWise/) | **Docs:** [`README.md`](./Task-01-QueueWise/README.md)
+
+**QueueWise** is a low-fidelity, strict-grayscale interactive mobile wireframe for a hospital outpatient appointment booking and queue management application, built around a `390 × 844 px` mobile frame (`PhoneShell`). On tablet and desktop viewports, it pairs the mobile canvas with a `ReviewerPanel` so reviewers can step through the patient flow or jump directly to any of the six screens.
+
+**Six Wireframe Screens:**
+- **Welcome / Login (`WelcomeScreen.jsx`):** `[LOGO]` placeholder block (`SCREEN 01`), phone number input with client-side digit validation, a one-tap `Fill sample` shortcut, `Continue` action, and expandable login assistance notice.
+- **Home (`HomeScreen.jsx`):** Patient greeting (`Hello, Aarav Sharma`) with `[USER]` avatar placeholder and `Sign Out`, live doctor/hospital search bar, highlighted **Upcoming Appointment** preview card (`Track Queue` / `All`), department filter chips (`All`, `Cardiology`, `General`, `Orthopedics`, `Pediatrics`, `Dermatology`), and **Featured Doctors** wireframe cards.
+- **Doctor Details (`DoctorDetailsScreen.jsx`):** `← Back` navigation, full-width `[DOCTOR PHOTO]` placeholder block, doctor credentials and experience summary, hospital and OPD room details, availability table, and `Book Appointment` CTA.
+- **Appointment Booking (`AppointmentBookingScreen.jsx`):** Selected doctor summary (`[DOC]` placeholder), date selector (`Today, Tue, Dec 08` through `Fri, Dec 11`), time slot grid with a disabled full slot (`10:00 AM Full`), patient details form (`Self` / `Family Member`), and `Confirm Appointment` action.
+- **Queue Tracking (`QueueTrackingScreen.jsx`):** Appointment metadata card, side-by-side `YOUR QUEUE NO.` and `NOW SERVING` token cards, waiting time placeholder (`~XX mins (Estimated)`), accessible linear progress bar (`role="progressbar"`), 4-stage status strip (`Booked`, `In Queue`, `Next Up`, `Serving`), and manual `Simulate Next Serving (+1)` control.
+- **My Appointments (`MyAppointmentsScreen.jsx`):** `+ Book New` shortcut, upcoming sample appointment list with status badges (`In Queue`, `Confirmed`, `Next Up`, `Now Serving`), `View Queue` and `Doctor Info` actions, and persistent 3-tab `BottomNav` (`Home`, `Queue`, `Appointments`).
+
+**Implementation Details:**
+- **In-Memory State & Grayscale System:** Managed through `WireframeContext` (`src/context/WireframeContext.jsx`) with illustrative sample data in `src/data/wireframeData.js` (no `localStorage` persistence; resets on page reload or via **Reset Flow**), SVG diagonal cross-line placeholders (`WireframePlaceholder.jsx`), `44px` minimum touch targets, `:focus-visible` outlines, and layered grayscale CSS (`tokens.css`, `base.css`, `layout.css`, `wireframe.css`).
+
+---
 
 ### Task 02 – NEXORA: SaaS Landing Page
 
@@ -104,21 +127,45 @@ The **UI/UX Development Internship at Auspify Technologies** focuses on translat
 
 ---
 
+### Task 06 – SharePlate: Food Donation & Redistribution Platform
+
+**Folder:** [`Task-06-SharePlate/`](./Task-06-SharePlate/) | **Docs:** [`README.md`](./Task-06-SharePlate/README.md)
+
+**SharePlate** is a responsive, multi-role web application connecting food donors, NGOs, volunteer couriers, and administrators to coordinate surplus edible food redistribution. Built with **React**, **Vite**, **React Router (`BrowserRouter`)**, **Lucide React** icons, and layered CSS design tokens (`Fraunces` display typography, forest green, sage, warm cream, and terracotta accents), all four workspaces share synchronized state persisted locally in browser `localStorage` (`shareplate_platform_state_v2`).
+
+**Key Highlights:**
+- **Landing & Role Hub (`/`):** Hero overview with a focused role switcher (`RolePreviewContext`), live platform snapshot KPI cards, all four role workspace cards, and a step-by-step donation lifecycle breakdown.
+- **Food Donor Workspace (`/donor`):** Donor statistics overview (`Total Listed`, `Available Now`, `Pickup In Progress`, `Delivered`), a validated **Create / Edit Food Donation** form (`foodName`, `category`, `quantity`, `preparationTime`, `expiryTime`, `pickupAddress`, `description`), and **My Donations** with status filtering, detail dialog inspection, and inline editing or cancellation for `Available` listings.
+- **NGO Partner Workspace (`/ngo`):** Active NGO switcher, summary metrics, searchable/filterable browsing of `Available` donations by food category and location area, accessible modal details (`DonationDetailDialog`), one-click donation acceptance, and delivery status tracking (`Accepted` → `Assigned` → `Picked Up` → `Delivered`).
+- **Volunteer Courier Workspace (`/volunteer`):** Courier task metrics, pickup (Donor) and delivery (NGO) route cards, ability to claim accepted donations awaiting a courier, status progression (`Assigned` → `Picked Up` → `Delivered`), and completed delivery history.
+- **Administrator Workspace (`/admin`):** Platform-wide KPI cards, custom CSS **Pipeline Distribution** and **Surplus by Food Category** visual summaries (`AdminCharts.jsx`), donation search/filtering with volunteer assignment and eligible cancellation, NGO registration and verify/pause controls, volunteer onboarding and active/offline toggling, and an activity log.
+- **Client-Side Persistence:** Initialized from `src/data/initialPlatformData.js` and persisted via `SharePlateContext` in browser `localStorage` (`shareplate_platform_state_v2`), with no live backend, authentication, or real GPS tracking.
+
+**UX & Case Study Documentation (`Task-06-SharePlate/docs/`):**
+- [`01-research.md`](./Task-06-SharePlate/docs/01-research.md) — UX Research & Problem Framing
+- [`02-personas.md`](./Task-06-SharePlate/docs/02-personas.md) — Illustrative User Personas
+- [`03-user-journeys.md`](./Task-06-SharePlate/docs/03-user-journeys.md) — User Journeys & Donation Lifecycle
+- [`04-wireframes.md`](./Task-06-SharePlate/docs/04-wireframes.md) — Information Architecture, Low-Fidelity Wireframes & Screen Layouts
+- [`05-design-system.md`](./Task-06-SharePlate/docs/05-design-system.md) — Design System Specification
+- [`06-case-study.md`](./Task-06-SharePlate/docs/06-case-study.md) — SharePlate UI/UX & Frontend Case Study
+
+---
+
 ## Technologies Used
 
 Verified from each project's `package.json` and `README.md`:
 
-| Technology | Task 02 (NEXORA) | Task 03 (EVENTLY) | Task 04 (GlowDesk) | Task 05 (NOVA) |
-| :--- | :---: | :---: | :---: | :---: |
-| **React & React DOM** | `^19.3.1` | `^19.1.0` | `^19.3.1` | `^19.3.1` |
-| **Vite** | `^8.4.0` | `^6.3.5` | `^8.4.0` | `^8.4.0` |
-| **@vitejs/plugin-react** | `^6.3.0` | `^4.4.1` | `^6.3.0` | `^6.3.0` |
-| **React Router DOM** | — | `^7.6.0` | `^7.18.7` (`HashRouter`) | `^7.18.7` (`BrowserRouter`) |
-| **Lucide React** | — | `^0.511.0` | `^1.87.0` | `^1.87.0` |
-| **Recharts** | — | — | `^3.11.3` | — |
-| **Oxlint** | `^1.94.0` | — | `^1.94.0` | `^1.94.0` |
-| **HTML5 / CSS3 / JS (ESM)** | Yes | Yes | Yes | Yes |
-| **Browser `localStorage`** | — | Yes | Yes | Yes |
+| Technology | Task 01 (QueueWise) | Task 02 (NEXORA) | Task 03 (EVENTLY) | Task 04 (GlowDesk) | Task 05 (NOVA) | Task 06 (SharePlate) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **React & React DOM** | `^19.3.1` | `^19.3.1` | `^19.1.0` | `^19.3.1` | `^19.3.1` | `^19.3.1` |
+| **Vite** | `^8.4.0` | `^8.4.0` | `^6.3.5` | `^8.4.0` | `^8.4.0` | `^8.4.0` |
+| **@vitejs/plugin-react** | `^6.3.0` | `^6.3.0` | `^4.4.1` | `^6.3.0` | `^6.3.0` | `^6.3.0` |
+| **React Router DOM** | — | — | `^7.6.0` | `^7.18.7` (`HashRouter`) | `^7.18.7` (`BrowserRouter`) | `^7.18.7` (`BrowserRouter`) |
+| **Lucide React** | — | — | `^0.511.0` | `^1.87.0` | `^1.87.0` | `^1.87.0` |
+| **Recharts** | — | — | — | `^3.11.3` | — | — |
+| **Oxlint** | `^1.94.0` | `^1.94.0` | — | `^1.94.0` | `^1.94.0` | `^1.94.0` |
+| **HTML5 / CSS3 / JS (ESM)** | Yes | Yes | Yes | Yes | Yes | Yes |
+| **Browser `localStorage`** | — | — | Yes | Yes | Yes | Yes |
 
 ---
 
@@ -127,6 +174,21 @@ Verified from each project's `package.json` and `README.md`:
 ```text
 Auspify-Internship/
 ├── README.md
+├── Task-01-QueueWise/
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── README.md
+│   └── src/
+│       ├── App.jsx
+│       ├── main.jsx
+│       ├── components/
+│       │   ├── layout/         # BottomNav, PhoneShell, ReviewerPanel
+│       │   └── wireframe/      # WireframePlaceholder
+│       ├── context/            # WireframeContext.jsx (in-memory screen & booking state)
+│       ├── data/               # wireframeData.js (sample doctors & appointments)
+│       ├── screens/            # Welcome, Home, DoctorDetails, AppointmentBooking, QueueTracking, MyAppointments
+│       └── styles/             # tokens.css, base.css, layout.css, wireframe.css
 ├── Task-02-NEXORA-Landing-Page/
 │   ├── index.html
 │   ├── package.json
@@ -174,25 +236,46 @@ Auspify-Internship/
 │       ├── pages/              # Overview, Products, Inventory, Orders, Customers, Analytics, Settings
 │       ├── styles/             # tokens.css, layout.css, components.css
 │       └── utils/              # exportCsv.js, formatters.js
-└── Task-05-NOVA/
+├── Task-05-NOVA/
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── README.md
+│   ├── public/
+│   └── src/
+│       ├── App.jsx
+│       ├── index.css
+│       ├── main.jsx
+│       ├── assets/images/
+│       ├── components/         # layout/ and ui/ components
+│       ├── context/            # StoreContext.jsx + storeContextValue.js
+│       ├── data/               # catalog.js
+│       ├── hooks/              # useStore.js
+│       ├── pages/              # Home, Shop, ProductDetail, Cart, Wishlist, Account, NotFound
+│       ├── routes/             # AppRoutes.jsx
+│       ├── styles/             # tokens.css, reset.css, global.css
+│       └── utils/              # formatCurrency.js, searchProducts.js
+└── Task-06-SharePlate/
     ├── index.html
     ├── package.json
     ├── vite.config.js
     ├── README.md
+    ├── docs/                   # 01-research.md through 06-case-study.md
     ├── public/
     └── src/
         ├── App.jsx
-        ├── index.css
         ├── main.jsx
-        ├── assets/images/
-        ├── components/         # layout/ and ui/ components
-        ├── context/            # StoreContext.jsx + storeContextValue.js
-        ├── data/               # catalog.js
-        ├── hooks/              # useStore.js
-        ├── pages/              # Home, Shop, ProductDetail, Cart, Wishlist, Account, NotFound
+        ├── assets/
+        ├── components/
+        │   ├── common/         # AdminCharts, BrandMark, DonationDetailDialog, DonationForm, EmptyState, FeedbackBanner, StatCard, StatusPill
+        │   └── layout/         # AppShell, Header, Footer
+        ├── context/            # SharePlateContext (localStorage) & RolePreviewContext
+        ├── data/               # initialPlatformData.js, platformBlueprint.js
+        ├── hooks/              # useSharePlate.js, useRolePreview.js
+        ├── pages/              # LandingEntryPage, DonorDashboardPage, NgoDashboardPage, VolunteerDashboardPage, AdminDashboardPage
         ├── routes/             # AppRoutes.jsx
-        ├── styles/             # tokens.css, reset.css, global.css
-        └── utils/              # formatCurrency.js, searchProducts.js
+        ├── styles/             # tokens.css, base.css, ui.css
+        └── utils/              # dateTime.js
 ```
 
 ---
@@ -213,7 +296,19 @@ git clone https://github.com/manasadeshettywar/Ausify-Internship-Tasks.git
 cd Ausify-Internship-Tasks
 ```
 
-#### 1. Task 02 – NEXORA Landing Page
+#### 1. Task 01 – QueueWise Mobile App Wireframe
+
+```bash
+cd Task-01-QueueWise
+npm install
+npm run dev
+```
+
+Open the local Vite URL (typically `http://localhost:5173`) to review the `390 × 844 px` mobile wireframe alongside the desktop/tablet `ReviewerPanel`, or switch browser DevTools to a `390 × 844` mobile viewport for edge-to-edge inspection.
+
+Available scripts: `npm run dev`, `npm run lint`, `npm run build`, `npm run preview`.
+
+#### 2. Task 02 – NEXORA Landing Page
 
 ```bash
 cd Task-02-NEXORA-Landing-Page
@@ -223,7 +318,7 @@ npm run dev
 
 Available scripts: `npm run dev`, `npm run lint`, `npm run build`, `npm run preview`.
 
-#### 2. Task 03 – EVENTLY Mobile Event App Prototype
+#### 3. Task 03 – EVENTLY Mobile Event App Prototype
 
 ```bash
 cd Task-03-Mobile-App-Prototype
@@ -235,7 +330,7 @@ Open the local Vite URL (typically `http://localhost:5173`) and optionally switc
 
 Available scripts: `npm run dev`, `npm run build`, `npm run preview`.
 
-#### 3. Task 04 – GlowDesk Beauty Brand Management Dashboard
+#### 4. Task 04 – GlowDesk Beauty Brand Management Dashboard
 
 ```bash
 cd Task-04-GlowDesk
@@ -245,10 +340,20 @@ npm run dev
 
 Available scripts: `npm run dev`, `npm run lint`, `npm run build`, `npm run preview`.
 
-#### 4. Task 05 – NOVA E-Commerce UI/UX
+#### 5. Task 05 – NOVA E-Commerce UI/UX
 
 ```bash
 cd Task-05-NOVA
+npm install
+npm run dev
+```
+
+Available scripts: `npm run dev`, `npm run lint`, `npm run build`, `npm run preview`.
+
+#### 6. Task 06 – SharePlate Food Donation & Redistribution Platform
+
+```bash
+cd Task-06-SharePlate
 npm install
 npm run dev
 ```
@@ -259,11 +364,13 @@ Available scripts: `npm run dev`, `npm run lint`, `npm run build`, `npm run prev
 
 ## Learning Outcomes
 
-- **Design Systems & Visual Consistency:** Built reusable CSS design token architectures (`tokens.css`, layered stylesheets, custom typography pairings, and consistent spacing scales) tailored to distinct brand identities—from dark SaaS and mobile event interfaces to editorial beauty and minimalist e-commerce.
+- **Low-Fidelity Wireframing & Information Architecture:** Structured clear, distraction-free mobile screen layouts (`390 × 844 px`), grayscale placeholder systems, and end-to-end user flows in QueueWise before moving to high-fidelity visual design.
+- **UX Research-to-Implementation Workflow:** Documented desk research, illustrative personas, user journeys, wireframes, design system specs, and a full case study (`Task-06-SharePlate/docs/`) directly aligned with a multi-role frontend build.
+- **Design Systems & Visual Consistency:** Built reusable CSS design token architectures (`tokens.css`, layered stylesheets, custom typography pairings, and consistent spacing scales) tailored to distinct brand identities—from grayscale wireframes and dark SaaS to mobile events, editorial beauty, minimalist e-commerce, and civic food redistribution.
 - **Mobile-First & Multi-Breakpoint Responsiveness:** Designed and implemented adaptive layouts across mobile (`390px`), tablet (`768px`), and desktop (`1440px`) viewports using CSS Grid, Flexbox, mobile bottom navigation bars, slide-over drawers, and horizontally scrollable data tables.
 - **Multi-Screen Routing & User Flows:** Structured multi-view React applications using `react-router-dom` (`BrowserRouter` and `HashRouter`) with dynamic route parameters, URL-synced search/filtering, and clear end-to-end user journeys.
-- **Client-Side State & Local Persistence:** Managed shared application state with React Context (`AppContext`, `GlowDeskContext`, `StoreContext`), derived metrics, form validation, and `localStorage` synchronization for carts, wishlists, local bookings, and dashboard records.
-- **Data Visualization & Utility Features:** Integrated interactive charts (`recharts`), accessible modal dialogs, toast notifications, and client-side CSV file generation (`exportCsv.js`).
+- **Client-Side State & Local Persistence:** Managed shared application state with React Context (`WireframeContext`, `AppContext`, `GlowDeskContext`, `StoreContext`, `SharePlateContext`, `RolePreviewContext`), derived metrics, form validation, and `localStorage` synchronization for bookings, carts, wishlists, dashboard records, and multi-role donation lifecycles.
+- **Data Visualization & Utility Features:** Integrated interactive charts (`recharts` in GlowDesk and custom CSS summaries in SharePlate), accessible modal dialogs, toast/feedback banners, and client-side CSV file generation (`exportCsv.js`).
 
 ---
 
